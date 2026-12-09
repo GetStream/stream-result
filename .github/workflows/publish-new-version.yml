@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   publish:
-    uses: GetStream/stream-build-conventions-android/.github/workflows/release.yml@178f8ddfa4c28ba19ba66c1c54f9091b00ef6c40 # v1.5.0
+    uses: GetStream/stream-build-conventions-android/.github/workflows/release.yml@8a04423d70cb03e6f6133bc050971fa2fc4a79a3 # v1.7.0
     with:
       release-bot-client-id: ${{ vars.ANDROID_RELEASE_BOT_CLIENT_ID }}
       bump: ${{ inputs.bump }}
