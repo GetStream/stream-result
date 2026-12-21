@@ -13,7 +13,14 @@ jobs:
   build:
     runs-on: { group: github-public-amd64 }
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check the Gradle wrapper checksum
+        # Without the checksum, the wrapper runs whatever Gradle distribution it downloads.
+        run: |
+          if ! grep -q '^distributionSha256Sum=' gradle/wrapper/gradle-wrapper.properties; then
+            echo "::error file=gradle/wrapper/gradle-wrapper.properties::distributionSha256Sum is missing. Add it with ./gradlew wrapper --gradle-version <version> --gradle-distribution-sha256-sum <sha256>, taking the hash from https://gradle.org/release-checksums/."
+            exit 1
+          fi
       - uses: GetStream/android-ci-actions/actions/setup-java@main
       - uses: GetStream/android-ci-actions/actions/gradle-cache@main
         with:
